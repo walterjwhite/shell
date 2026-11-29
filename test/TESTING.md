@@ -324,7 +324,7 @@ the real commands are restored so subsequent tests are unaffected.
 ```sh
 test "USER npm install does not use sudo" '
   TARGET_INSTALL_USER=USER
-  TARGET_APP_PLATFORM_BIN_PATH=/home/w/.local/bin
+  TARGET_APP_PLATFORM_BIN_PATH=/home/user/.local/bin
   with_dry_run "
     _npm_install_do typescript
     assert_not_contains sudo_run \"\$dry_run_log\" \"no sudo for USER\"
@@ -470,7 +470,7 @@ Use `id()` to stub the uid check without needing real privileges:
 ```sh
 test "USER path used when install_user=USER" '
   install_user=USER
-  HOME=/home/w
+  HOME=/home/user
   APP_PLATFORM_ROOT=/
   target_application_name=git
   id() { case "$1" in -u) printf "1000";; esac; }
@@ -479,7 +479,7 @@ test "USER path used when install_user=USER" '
   mkdir() { :; }
   _settings_validate_install_user
   _settings_resolve_target_paths
-  assert_contains "/home/w" "$TARGET_APP_PATH" "HOME-relative path"
+  assert_contains "/home/user" "$TARGET_APP_PATH" "HOME-relative path"
   unset -f id mkdir
 '
 ```
